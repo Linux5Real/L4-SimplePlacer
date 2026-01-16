@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L4 Simple Placer</title>
+    <link rel="stylesheet" href="ui.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="container" class="container" style="display: none;">
+        <div class="header">
+            <h1>Prop Placer</h1>
+            <span id="model-name">prop_vending_machine</span>
+            <div id="mode-indicator" class="mode-badge normal">NORMAL</div>
+        </div>
+
+        <div class="controls-list">
+            <div class="control-item">
+                <span class="key">ARROWS</span>
+                <span class="desc">Move X / Y</span>
+            </div>
+            <div class="control-item">
+                <span class="key">PG UP/DN</span>
+                <span class="desc">Height Z</span>
+            </div>
+            <div class="control-item">
+                <span class="key">Q / E</span>
+                <span class="desc">Rotate</span>
+            </div>
+            <div class="control-item">
+                <span class="key">L-ALT</span>
+                <span class="desc">Change Mode</span>
+            </div>
+            <div class="control-item">
+                <span class="key">ENTER</span>
+                <span class="desc">Save</span>
+            </div>
+            <div class="control-item">
+                <span class="key">BACK</span>
+                <span class="desc">Cancel</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="coord-box">
+                <span class="label">HEADING</span>
+                <span class="value" id="heading-val">0.00</span>
+            </div>
+            <div class="coord-box full">
+                <span class="label">COORDS</span>
+                <span class="value" id="coords-val">0.0, 0.0, 0.0</span>
+            </div>
+        </div>
+    </div>
+    <div id="delete-container" class="container delete-mode" style="display: none;">
+        <div class="header">
+            <h1>Delete Mode</h1>
+        </div>
+        <div class="controls-list">
+            <div class="control-item">
+                <span class="key" style="background: rgba(200, 50, 50, 0.4);">ENTER</span>
+                <span class="desc">Delete Aimed</span>
+            </div>
+            <div class="control-item">
+                <span class="key">ESC</span>
+                <span class="desc">Exit Mode</span>
+            </div>
+        </div>
+    </div>
+    <script src="ui.js"></script>
+</body>
+
+</html>
