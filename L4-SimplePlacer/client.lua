@@ -4,13 +4,16 @@ local currentHeading = 0.0
 local currentCoords = vector3(0, 0, 0)
 local propModel = nil
 
--- Configuration for movement modes
+
+
 local modes = {
     { name = "NORMAL", move = 0.05, rot = 1.0 },
     { name = "FAST",   move = 0.25, rot = 4.0 },
     { name = "DETAIL", move = 0.005, rot = 0.1 }
 }
+
 local currentModeIndex = 1
+
 
 local function SpawnProp(model)
     local hash = GetHashKey(model)
@@ -45,7 +48,6 @@ local function StartPlacer(model)
         currentHeading = GetEntityHeading(currentProp)
         currentModeIndex = 1 
         
-        -- Show UI
         SendNUIMessage({
             type = 'setShow',
             status = true,
@@ -90,7 +92,7 @@ local function StartPlacer(model)
                 
                 local changed = false
 
-                -- Movement X/Y
+                -- Movement x, y, and z
                 if IsControlPressed(0, 172) then 
                     currentCoords = vector3(currentCoords.x, currentCoords.y + speed, currentCoords.z)
                     changed = true
@@ -108,7 +110,7 @@ local function StartPlacer(model)
                     changed = true
                 end
 
-                -- Movement Z
+                -- Movement Z here
                 if IsControlPressed(0, 10) then 
                     currentCoords = vector3(currentCoords.x, currentCoords.y, currentCoords.z + speed)
                     changed = true
@@ -118,7 +120,7 @@ local function StartPlacer(model)
                     changed = true
                 end
 
-                -- Rotation
+                -- Rotation point
                 if IsDisabledControlPressed(0, 44) then 
                     currentHeading = currentHeading - rotSpeed
                     changed = true
@@ -136,7 +138,7 @@ local function StartPlacer(model)
                     SetEntityHeading(currentProp, currentHeading)
                 end
 
-                -- Confirm / Cancel
+                -- Confirm and cancel code
                 if IsDisabledControlJustPressed(0, 191) or IsControlJustPressed(0, 191) then 
                     TriggerServerEvent('L4-SimplePlacer:save', propModel, currentCoords, currentHeading)
                     DeleteEntity(currentProp)
@@ -157,7 +159,7 @@ local function StartPlacer(model)
             end
         end)
     else
-        print("Failed to spawn model: " .. model)
+        print("Failed to spawn model: " .. model) -- debug 
     end
 end
 
@@ -213,7 +215,8 @@ CreateThread(function()
     TriggerServerEvent('L4-SimplePlacer:requestProps')
 end)
 
--- Delete Mode Logic
+-- Delte-mode logic and function,
+
 
 local isDeleting = false
 local deleteMarkerColor = { r = 255, g = 0, b = 0, a = 150 }
