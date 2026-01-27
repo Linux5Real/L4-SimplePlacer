@@ -8,6 +8,7 @@ local function LoadProps()
     end
 end
 
+
 local function SaveProps(props)
     local resourceName = GetCurrentResourceName()
     SaveResourceFile(resourceName, "props.json", json.encode(props, { indent = true }), -1)
@@ -26,8 +27,7 @@ AddEventHandler('L4-SimplePlacer:save', function(model, coords, heading)
     
     table.insert(props, newProp)
     SaveProps(props)
-    
-    print("^2[L4-SimplePlacer] Saved prop: " .. model .. "^0")
+
     
     TriggerClientEvent('L4-SimplePlacer:updateProps', -1, props)
 end)
@@ -57,6 +57,7 @@ AddEventHandler('L4-SimplePlacer:deleteProp', function(model, coords)
     end
 end)
 
+
 RegisterNetEvent('L4-SimplePlacer:requestProps')
 AddEventHandler('L4-SimplePlacer:requestProps', function()
     local src = source
@@ -64,7 +65,7 @@ AddEventHandler('L4-SimplePlacer:requestProps', function()
     TriggerClientEvent('L4-SimplePlacer:updateProps', src, props)
 end)
 
--- Admin Commands
+-- Command for admins
 RegisterCommand('placer', function(source, args, rawCommand)
     if IsPlayerAceAllowed(source, "command.placer") then
         local modelName = args[1]
@@ -77,6 +78,8 @@ RegisterCommand('placer', function(source, args, rawCommand)
         TriggerClientEvent('chat:addMessage', source, { args = { "^1SYSTEM", "Access Denied." } })
     end
 end, true)
+
+
 
 RegisterCommand('placerdel', function(source, args, rawCommand)
     if IsPlayerAceAllowed(source, "command.placer") then
